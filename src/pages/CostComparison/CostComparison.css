@@ -1,0 +1,180 @@
+.comparison-content {
+  --background: #FAFAFA;
+}
+
+.comparison-header {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.comparison-hero {
+  background: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+  padding: 32px 20px;
+  border-radius: 0 0 32px 32px;
+  margin-bottom: 20px;
+}
+
+.comparison-hero-content {
+  text-align: center;
+}
+
+.comparison-hero-icon {
+  font-size: 48px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.comparison-hero-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 8px 0;
+}
+
+.comparison-hero-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.comparison-input-section {
+  padding: 0 20px 20px;
+}
+
+.input-card {
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin: 0;
+}
+
+.input-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+}
+
+.input-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 16px;
+}
+
+.comparison-input {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  border-radius: 12px;
+  background: #F9FAFB;
+  margin-top: 8px;
+}
+
+.compare-button {
+  --background: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+  --color: white;
+  --border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.comparison-results {
+  padding: 0 20px 100px;
+}
+
+.comparison-result-card {
+  margin: 0 0 16px 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  background: white;
+}
+
+.result-header {
+  padding: 20px 20px 12px;
+}
+
+.result-item-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+}
+
+.result-content {
+  padding: 0 20px 20px;
+}
+
+.result-list {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+.result-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  --min-height: 56px;
+  border-bottom: 1px solid #F3F4F6;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.savings-item {
+  background: #F0FDF4;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 8px;
+  border: none;
+}
+
+.store-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0 0 4px 0;
+}
+
+.store-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4B5563;
+  margin: 0;
+}
+
+.best-price {
+  color: #10B981;
+}
+
+.best-badge {
+  flex-shrink: 0;
+  font-weight: 600;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+}
+
+.savings-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #065F46;
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.savings-amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: #10B981;
+  margin: 0;
+}

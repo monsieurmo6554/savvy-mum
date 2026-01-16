@@ -1,0 +1,118 @@
+.swaps-content {
+  --background: #FAFAFA;
+}
+
+.swaps-header {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.swaps-hero {
+  background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+  padding: 32px 20px;
+  border-radius: 0 0 32px 32px;
+  margin-bottom: 20px;
+}
+
+.swaps-hero-content {
+  text-align: center;
+}
+
+.swaps-hero-icon {
+  font-size: 48px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.swaps-hero-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 8px 0;
+}
+
+.swaps-hero-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.swaps-search {
+  padding: 0 20px 16px;
+}
+
+.swaps-searchbar {
+  --background: white;
+  --border-radius: 16px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --placeholder-color: #9CA3AF;
+  padding: 8px 0;
+}
+
+.swaps-list {
+  padding: 0 20px 100px;
+}
+
+.swap-card {
+  margin: 0 0 16px 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  background: white;
+}
+
+.swap-card-skeleton {
+  margin: 0 0 16px 0;
+  border-radius: 20px;
+}
+
+.swap-header {
+  padding: 20px 20px 12px;
+}
+
+.swap-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.swap-original {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.swap-savings-badge {
+  flex-shrink: 0;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+
+.swap-chip {
+  margin: 0;
+  font-weight: 600;
+  --background: #D1FAE5;
+  --color: #065F46;
+}
+
+.swap-content {
+  padding: 0 20px 20px;
+}
+
+.swap-description {
+  font-size: 15px;
+  color: #4B5563;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.swap-percentage {
+  font-size: 13px;
+  color: #10B981;
+  font-weight: 600;
+}

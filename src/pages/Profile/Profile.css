@@ -1,0 +1,150 @@
+.profile-content {
+  --background: #FAFAFA;
+}
+
+.profile-header {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.profile-hero {
+  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+  padding: 40px 20px 32px;
+  text-align: center;
+  border-radius: 0 0 32px 32px;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-icon {
+  font-size: 40px;
+  color: white;
+}
+
+.profile-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 8px 0;
+}
+
+.profile-email {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.profile-subscription-section {
+  padding: 0 20px 20px;
+}
+
+.subscription-card {
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin: 0;
+}
+
+.subscription-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 20px;
+  color: #6B7280;
+}
+
+.premium-status,
+.free-status {
+  text-align: center;
+}
+
+.premium-badge,
+.free-badge {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 16px;
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.premium-description,
+.free-description {
+  display: block;
+  font-size: 14px;
+  color: #6B7280;
+  margin: 12px 0 20px 0;
+  line-height: 1.5;
+}
+
+.upgrade-button {
+  --background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+  --color: white;
+  --border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.restore-button {
+  --border-color: #E5E7EB;
+  --color: #6B7280;
+  --border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.profile-menu-section {
+  padding: 0 20px 100px;
+}
+
+.profile-menu {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.menu-item {
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --min-height: 56px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item-danger {
+  --color: #EF4444;
+}
+
+.menu-icon {
+  font-size: 20px;
+  color: #6B7280;
+  margin-right: 16px;
+}
+
+.menu-item-danger .menu-icon {
+  color: #EF4444;
+}
