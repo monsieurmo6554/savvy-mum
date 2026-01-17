@@ -3,10 +3,9 @@ require_relative '../../node_modules/@capacitor/ios/scripts/pods_helpers'
 platform :ios, '14.0'
 use_frameworks!
 
-# workaround to avoid Xcode caching of Pods that requires
-# Product -> Clean Build Folder after new Cordova plugins installed
-# Requires CocoaPods 1.6 or newer
-install! 'cocoapods', :disable_input_output_paths => true
+# Updated for Xcode 26.1 compatibility
+# This setting helps avoid Xcode caching issues while maintaining proper build phase outputs
+install! 'cocoapods', :disable_input_output_paths => false
 
 def capacitor_pods
   pod 'Capacitor', :path => '../../node_modules/@capacitor/ios'
@@ -29,4 +28,27 @@ end
 
 post_install do |installer|
   assertDeploymentTarget(installer)
+  
+  # Fix for Xcode 26.1 compatibility issues with dependencies
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      # Suppress deprecation warnings for dependencies
+      config.build_settings['GCC_WARN_DEPRECATED_FUNCTIONS'] = 'NO'
+      
+      # Set Swift version explicitly
+      config.build_settings['SWIFT_VERSION'] = '5.0'
+      
+      # Fix Swift concurrency issues in RevenueCat dependencies
+      if target.name == 'RevenueCat' || target.name == 'PurchasesHybridCommon'
+        # Use targeted concurrency checking (less strict)
+        config.build_settings['SWIFT_STRICT_CONCURRENCY'] = 'targeted'
+      end
+    end
+  end
+  
+  # Run fix script to patch dependency files
+  fix_script = File.join(File.dirname(__FILE__), 'fix-revenuecat-errors.sh')
+  if File.exist?(fix_script)
+    system("bash #{fix_script}")
+  end
 end

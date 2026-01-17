@@ -1,118 +1,702 @@
+/**
+ * SavvyMum Shopping Swaps Page
+ * Modern product comparison design
+ */
+
 .swaps-content {
-  --background: #FAFAFA;
+  --background: #F8F9FA;
+  --padding-start: 0;
+  --padding-end: 0;
 }
 
-.swaps-header {
+/* ============================================
+   HEADER
+   ============================================ */
+
+.swaps-header-section {
+  padding: 56px 16px 16px 16px;
   background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.swaps-hero {
-  background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
-  padding: 32px 20px;
-  border-radius: 0 0 32px 32px;
-  margin-bottom: 20px;
-}
-
-.swaps-hero-content {
-  text-align: center;
-}
-
-.swaps-hero-icon {
-  font-size: 48px;
-  color: white;
-  margin-bottom: 12px;
-}
-
-.swaps-hero-title {
-  font-size: 24px;
+.swaps-title {
+  font-size: 28px;
   font-weight: 700;
-  color: white;
-  margin: 0 0 8px 0;
+  color: #111827;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
 }
 
-.swaps-hero-subtitle {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.9);
+.swaps-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: #6B7280;
   margin: 0;
 }
 
-.swaps-search {
-  padding: 0 20px 16px;
+/* ============================================
+   SEARCH BAR
+   ============================================ */
+
+.swaps-search-container {
+  padding: 0 16px 16px;
+  background: white;
 }
 
 .swaps-searchbar {
-  --background: white;
-  --border-radius: 16px;
-  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --background: #F3F4F6;
+  --border-radius: 12px;
+  --box-shadow: none;
   --placeholder-color: #9CA3AF;
-  padding: 8px 0;
+  padding: 0;
+  height: 44px;
 }
 
-.swaps-list {
-  padding: 0 20px 100px;
-}
+/* ============================================
+   SAVINGS HERO
+   ============================================ */
 
-.swap-card {
-  margin: 0 0 16px 0;
-  border-radius: 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  background: white;
-}
-
-.swap-card-skeleton {
-  margin: 0 0 16px 0;
-  border-radius: 20px;
-}
-
-.swap-header {
-  padding: 20px 20px 12px;
-}
-
-.swap-header-top {
+.savings-hero {
+  margin: 0 16px 16px;
+  padding: 20px;
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+  border-radius: 16px;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
+  align-items: center;
+}
+
+.savings-hero-content {
+  flex: 1;
+}
+
+.savings-hero-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.savings-hero-amount {
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 2px 0;
+  letter-spacing: -1px;
+}
+
+.savings-hero-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.savings-hero-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.savings-hero-emoji {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   SWAPS LIST
+   ============================================ */
+
+.swaps-list {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
-.swap-original {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1F2937;
-  margin: 0;
+/* ============================================
+   SWAP CARD - Modern
+   ============================================ */
+
+.swap-card-modern {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.swap-card-modern.locked {
+  opacity: 0.7;
+}
+
+.swap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.swap-category-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  background: #F3F4F6;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.swap-bookmark-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+  font-size: 20px;
+  color: #D1D5DB;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.swap-bookmark-btn:active {
+  transform: scale(0.9);
+}
+
+.swap-bookmark-btn.saved {
+  color: #F97316;
+}
+
+/* Comparison Layout */
+.swap-comparison {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.swap-product {
   flex: 1;
-  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.swap-savings-badge {
+.product-image-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: #F3F4F6;
+}
+
+.product-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9CA3AF;
+  font-size: 20px;
+}
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.product-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.2;
+}
+
+.product-price {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.product-price.original {
+  color: #EF4444;
+}
+
+.product-price.swap {
+  color: #10B981;
+}
+
+/* Arrow */
+.swap-arrow-container {
+  width: 32px;
+  height: 32px;
+  background: #10B981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  font-weight: 600;
-  padding: 6px 12px;
 }
 
-.swap-chip {
+.swap-arrow-icon {
+  font-size: 16px;
+  color: white;
+}
+
+/* Savings Footer */
+.swap-savings-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.swap-savings-footer .savings-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6B7280;
+}
+
+.swap-savings-footer .savings-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: #10B981;
+  background: #ECFDF5;
+  padding: 6px 14px;
+  border-radius: 12px;
+}
+
+.swap-savings-footer .savings-amount.locked {
+  color: #9CA3AF;
+  background: #F3F4F6;
+}
+
+/* ============================================
+   WHY THIS WORKS - Micro Explanation
+   ============================================ */
+
+.swap-why-section {
+  margin: 14px 0 0 0;
+  padding: 10px 12px;
+  background: #F0FDF4;
+  border-radius: 10px;
+  border-left: 3px solid #10B981;
+}
+
+.swap-why-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #059669;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin: 0 0 2px 0;
+}
+
+.swap-why-text {
+  font-size: 12px;
+  color: #065F46;
+  line-height: 1.4;
   margin: 0;
-  font-weight: 600;
-  --background: #D1FAE5;
-  --color: #065F46;
 }
 
-.swap-content {
+/* ============================================
+   ENCOURAGEMENT SECTION
+   ============================================ */
+
+.encouragement-section {
+  padding: 16px;
+  text-align: center;
+}
+
+.encouragement-text {
+  font-size: 14px;
+  color: #6B7280;
+  font-style: italic;
+  margin: 0;
+}
+
+/* ============================================
+   UNLOCK SECTION
+   ============================================ */
+
+.unlock-section {
+  padding: 16px 16px 100px;
+}
+
+.unlock-card {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.unlock-card:active {
+  opacity: 0.9;
+}
+
+.unlock-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.unlock-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.unlock-text h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 2px 0;
+}
+
+.unlock-text p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.unlock-arrow {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================
+   SWAP DETAIL MODAL
+   ============================================ */
+
+.swap-detail-modal {
+  --border-radius: 24px 24px 0 0;
+  --background: white;
+}
+
+.swap-detail-sheet {
+  height: 100%;
+  overflow-y: auto;
+  background: white;
+}
+
+.swap-detail-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  background: white;
+}
+
+.swap-detail-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F6;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.swap-detail-close ion-icon {
+  font-size: 32px;
+  color: #6B7280;
+}
+
+.swap-detail-content {
   padding: 0 20px 20px;
 }
 
-.swap-description {
-  font-size: 15px;
-  color: #4B5563;
-  line-height: 1.6;
+.swap-detail-category {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  background: #F3F4F6;
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 20px;
+}
+
+/* Comparison Cards */
+.swap-detail-comparison {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.swap-detail-product {
+  flex: 1;
+  background: #F9FAFB;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+
+.swap-detail-product.original {
+  border: 2px solid #FEE2E2;
+}
+
+.swap-detail-product.swap {
+  border: 2px solid #D1FAE5;
+}
+
+.swap-detail-product-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 auto 12px;
+}
+
+.swap-detail-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swap-detail-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.swap-detail-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.swap-detail-price {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.swap-detail-price.original {
+  color: #EF4444;
+}
+
+.swap-detail-price.swap {
+  color: #10B981;
+}
+
+.swap-detail-arrow {
+  width: 36px;
+  height: 36px;
+  background: #10B981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.swap-detail-arrow ion-icon {
+  font-size: 18px;
+  color: white;
+}
+
+/* Savings Badge */
+.swap-detail-savings {
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.swap-detail-savings-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #059669;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.swap-detail-savings-amount {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  color: #047857;
+  letter-spacing: -1px;
+}
+
+.swap-detail-savings-sub {
+  display: block;
+  font-size: 13px;
+  color: #10B981;
+  margin-top: 4px;
+}
+
+/* Why it works */
+.swap-detail-why {
+  background: #F0FDF4;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-left: 4px solid #10B981;
+}
+
+.swap-detail-why h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #059669;
+  margin: 0 0 8px 0;
+}
+
+.swap-detail-why p {
+  font-size: 14px;
+  color: #065F46;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Stores */
+.swap-detail-stores {
+  margin-bottom: 20px;
+}
+
+.swap-detail-stores h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swap-detail-stores h3 ion-icon {
+  font-size: 18px;
+  color: #6B7280;
+}
+
+.stores-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.store-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #F3F4F6;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+/* Tips */
+.swap-detail-tips {
+  margin-bottom: 24px;
+}
+
+.swap-detail-tips h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
   margin: 0 0 12px 0;
 }
 
-.swap-percentage {
-  font-size: 13px;
+.swap-detail-tips .tips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swap-detail-tips .tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.swap-detail-tips .tip-icon {
+  font-size: 18px;
   color: #10B981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.swap-detail-tips .tip-item span {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.4;
+}
+
+/* Save Button */
+.swap-detail-save-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 16px;
   font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.swap-detail-save-btn:active {
+  transform: scale(0.98);
+}
+
+.swap-detail-save-btn ion-icon {
+  font-size: 20px;
+}
+
+.swap-detail-save-btn.saved {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
 }

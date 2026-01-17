@@ -19,6 +19,7 @@ import { school, lockClosed, playCircle } from 'ionicons/icons';
 import { useState, useEffect } from 'react';
 import { checkSubscriptionStatus } from '../../services/revenuecat';
 import { getInvestmentLessons } from '../../services/supabase';
+import MotionPage from '../../components/MotionPage';
 import './Investment.css';
 
 const Investment: React.FC = () => {
@@ -58,6 +59,7 @@ const Investment: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen className="investment-content">
+        <MotionPage>
         <div className="investment-hero">
           <div className="investment-hero-content">
             <IonIcon icon={school} className="investment-hero-icon" />
@@ -132,6 +134,7 @@ const Investment: React.FC = () => {
             ))
           )}
         </div>
+        </MotionPage>
       </IonContent>
     </IonPage>
   );

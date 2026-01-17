@@ -1,150 +1,371 @@
+/**
+ * SavvyMum Profile/Premium Page
+ * Premium fintech-grade design
+ */
+
 .profile-content {
-  --background: #FAFAFA;
+  --background: var(--color-neutral-50, #FAFAFA);
+  --padding-start: 0;
+  --padding-end: 0;
 }
 
-.profile-header {
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
+/* ============================================
+   PREMIUM HEADER - Teal gradient with decorative circles
+   ============================================ */
 
-.profile-hero {
-  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
-  padding: 40px 20px 32px;
+.premium-header {
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 50%, #2DD4BF 100%);
+  padding: 60px 20px 48px 20px;
+  color: white;
+  position: relative;
   text-align: center;
-  border-radius: 0 0 32px 32px;
-  margin-bottom: 20px;
+  overflow: hidden;
 }
 
-.profile-avatar {
-  width: 80px;
-  height: 80px;
+/* Decorative circles */
+.premium-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 70%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.premium-header::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -20%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.close-button {
+  position: absolute;
+  top: 56px;
+  right: 16px;
+  --color: white;
+  --background: rgba(255, 255, 255, 0.25);
+  --background-hover: rgba(255, 255, 255, 0.35);
+  --background-activated: rgba(255, 255, 255, 0.4);
+  --background-focused: rgba(255, 255, 255, 0.35);
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+  --box-shadow: none;
+  --ripple-color: transparent;
+  --border-width: 0;
+  --border-style: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 100;
+}
+
+.close-button::part(native) {
+  padding: 0;
   border-radius: 50%;
+  overflow: hidden;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.close-button::part(background) {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.close-button ion-icon {
+  font-size: 24px;
+  color: white;
+}
+
+/* Icon wrapper - Glassmorphism with inner shadow */
+.premium-icon-wrapper {
+  width: 88px;
+  height: 88px;
   background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 16px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.avatar-icon {
-  font-size: 40px;
+.premium-header-icon {
+  font-size: 44px;
   color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
-.profile-name {
-  font-size: 24px;
-  font-weight: 700;
+.premium-title {
+  font-size: 32px;
+  font-weight: 800;
   color: white;
-  margin: 0 0 8px 0;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.5px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
 }
 
-.profile-email {
-  font-size: 14px;
+.premium-subtitle {
+  font-size: 16px;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
+  position: relative;
+  z-index: 1;
 }
 
-.profile-subscription-section {
-  padding: 0 20px 20px;
+/* ============================================
+   PRICING SECTION
+   ============================================ */
+
+.pricing-section {
+  padding: 28px 20px;
+  background: white;
 }
 
-.subscription-card {
+.pricing-options {
+  display: flex;
+  gap: 14px;
+}
+
+/* Pricing option - Selection state with colored shadow ring */
+.pricing-option {
+  flex: 1;
+  background: white;
+  border: 2px solid var(--color-neutral-200, #E5E7EB);
   border-radius: 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  margin: 0;
-}
-
-.subscription-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1F2937;
-  margin: 0;
-}
-
-.loading-state {
+  padding: 24px 16px;
   text-align: center;
-  padding: 20px;
-  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
 }
 
-.premium-status,
-.free-status {
-  text-align: center;
+.pricing-option:hover {
+  border-color: var(--color-neutral-300, #D1D5DB);
+  transform: translateY(-2px);
 }
 
-.premium-badge,
-.free-badge {
-  font-size: 16px;
-  font-weight: 600;
-  padding: 8px 16px;
-  margin-bottom: 12px;
-  display: inline-flex;
-  align-items: center;
+.pricing-option:active {
+  transform: scale(0.98);
 }
 
-.premium-description,
-.free-description {
-  display: block;
-  font-size: 14px;
-  color: #6B7280;
-  margin: 12px 0 20px 0;
-  line-height: 1.5;
+.pricing-option.selected {
+  border-color: var(--color-primary-500, #F97316);
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+  box-shadow:
+    0 0 0 4px rgba(249, 115, 22, 0.15),
+    0 8px 24px rgba(249, 115, 22, 0.2);
+  transform: translateY(-2px);
 }
 
-.upgrade-button {
-  --background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+/* Savings badge - Gradient with shadow */
+.savings-badge {
+  --background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #FB923C 100%);
   --color: white;
-  --border-radius: 12px;
-  --padding-top: 14px;
-  --padding-bottom: 14px;
-  font-weight: 600;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #FB923C 100%) !important;
+  color: white !important;
+  border-radius: 8px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  box-shadow:
+    0 4px 14px rgba(249, 115, 22, 0.4),
+    0 2px 6px rgba(249, 115, 22, 0.2);
+  border: none;
+}
+
+.pricing-header {
+  margin-bottom: 14px;
+}
+
+.pricing-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-neutral-500, #6B7280);
+  letter-spacing: 0.2px;
+}
+
+.pricing-option.selected .pricing-label {
+  color: var(--color-primary-600, #EA580C);
+}
+
+.pricing-amount {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-neutral-900, #111827);
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.pricing-option.selected .pricing-amount {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pricing-period {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-neutral-500, #6B7280);
+  margin-top: 6px;
+}
+
+/* ============================================
+   FEATURES SECTION
+   ============================================ */
+
+.features-section {
+  padding: 28px 20px;
+  background: white;
   margin-top: 8px;
 }
 
-.restore-button {
-  --border-color: #E5E7EB;
-  --color: #6B7280;
-  --border-radius: 12px;
-  --padding-top: 14px;
-  --padding-bottom: 14px;
-  margin-top: 12px;
-  font-weight: 500;
-}
-
-.profile-menu-section {
-  padding: 0 20px 100px;
-}
-
-.profile-menu {
-  background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-}
-
-.menu-item {
-  --padding-start: 20px;
-  --padding-end: 20px;
-  --min-height: 56px;
-  border-bottom: 1px solid #F3F4F6;
-}
-
-.menu-item:last-child {
-  border-bottom: none;
-}
-
-.menu-item-danger {
-  --color: #EF4444;
-}
-
-.menu-icon {
+.features-title {
   font-size: 20px;
-  color: #6B7280;
-  margin-right: 16px;
+  font-weight: 800;
+  color: var(--color-neutral-900, #111827);
+  margin: 0 0 24px 0;
+  letter-spacing: -0.3px;
 }
 
-.menu-item-danger .menu-icon {
-  color: #EF4444;
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.feature-icon {
+  font-size: 36px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+}
+
+.feature-content {
+  flex: 1;
+}
+
+.feature-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-neutral-900, #111827);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.2px;
+}
+
+.feature-description {
+  font-size: 14px;
+  color: var(--color-neutral-500, #6B7280);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.check-icon {
+  font-size: 26px;
+  color: var(--color-success-500, #10B981);
+  flex-shrink: 0;
+  margin-top: 4px;
+  filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.2));
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+
+.cta-section {
+  padding: 28px 20px 100px;
+  background: white;
+  margin-top: 8px;
+}
+
+/* CTA Button - Premium styling */
+.upgrade-button {
+  --background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #FB923C 100%);
+  --background-hover: linear-gradient(135deg, #DC5209 0%, #EA580C 50%, #F97316 100%);
+  --background-activated: linear-gradient(135deg, #DC5209 0%, #EA580C 50%, #F97316 100%);
+  --background-focused: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #FB923C 100%);
+  --color: white;
+  --border-radius: 18px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  --box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35), 0 4px 12px rgba(249, 115, 22, 0.2);
+  --ripple-color: rgba(255, 255, 255, 0.3);
+  --border-width: 0;
+  --border-style: none;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.2px;
+}
+
+.upgrade-button::part(native) {
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #FB923C 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35), 0 4px 12px rgba(249, 115, 22, 0.2) !important;
+}
+
+.upgrade-button::part(background) {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #FB923C 100%) !important;
+  border-radius: 18px;
+  border: none !important;
+}
+
+.upgrade-button:active {
+  transform: scale(0.98);
+  --box-shadow: 0 4px 16px rgba(249, 115, 22, 0.25), 0 2px 8px rgba(249, 115, 22, 0.15);
+}
+
+.upgrade-button:active::part(native) {
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.25), 0 2px 8px rgba(249, 115, 22, 0.15) !important;
+}
+
+.cta-note {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-neutral-400, #9CA3AF);
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
 }

@@ -20,6 +20,7 @@ import {
 } from '@ionic/react';
 import { calculator, trendingDown, checkmarkCircle } from 'ionicons/icons';
 import { useState } from 'react';
+import MotionPage from '../../components/MotionPage';
 import './CostComparison.css';
 
 interface Comparison {
@@ -58,6 +59,7 @@ const CostComparison: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen className="comparison-content">
+        <MotionPage>
         <div className="comparison-hero">
           <div className="comparison-hero-content">
             <IonIcon icon={calculator} className="comparison-hero-icon" />
@@ -137,6 +139,7 @@ const CostComparison: React.FC = () => {
             ))
           )}
         </div>
+        </MotionPage>
       </IonContent>
     </IonPage>
   );

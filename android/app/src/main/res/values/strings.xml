@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SavvyMum</string>
+    <string name="title_activity_main">SavvyMum</string>
+    <string name="package_name">com.savvymum.app</string>
+    <string name="custom_url_scheme">com.savvymum.app</string>
+</resources>

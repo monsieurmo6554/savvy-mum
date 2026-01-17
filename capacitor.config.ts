@@ -1,7 +1,7 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.savvymum.app',
+  appId: 'com.dealfusion.savvymum',
   appName: 'SavvyMum',
   webDir: 'dist',
   server: {
@@ -9,23 +9,22 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 3000,
+      launchShowDuration: 2000,
       launchAutoHide: true,
-      backgroundColor: "#8B5CF6",
+      backgroundColor: "#F97316",
       androidSplashResourceName: "splash",
       androidScaleType: "CENTER_CROP",
       showSpinner: false,
-      androidSpinnerStyle: "large",
-      iosSpinnerStyle: "small",
-      spinnerColor: "#ffffff"
+      splashFullScreen: true,
+      splashImmersive: true
     },
     StatusBar: {
-      style: "dark",
-      backgroundColor: "#8B5CF6"
+      style: "light",
+      backgroundColor: "#F97316"
     },
     LocalNotifications: {
       smallIcon: "ic_stat_icon_config_sample",
-      iconColor: "#8B5CF6",
+      iconColor: "#F97316",
       sound: "beep.wav"
     },
     PushNotifications: {

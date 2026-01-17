@@ -1,136 +1,138 @@
 import {
   IonContent,
-  IonHeader,
   IonPage,
-  IonTitle,
-  IonToolbar,
-  IonCard,
-  IonCardContent,
-  IonCardHeader,
-  IonCardTitle,
   IonButton,
-  IonItem,
-  IonLabel,
-  IonBadge,
   IonIcon,
-  IonList,
-  IonText
+  IonBadge
 } from '@ionic/react';
-import { person, checkmarkCircle, star, settings, helpCircle, documentText, logOut } from 'ionicons/icons';
-import { useState, useEffect } from 'react';
-import { checkSubscriptionStatus, purchaseSubscription, restorePurchases } from '../../services/revenuecat';
+import { star, checkmarkCircle, close } from 'ionicons/icons';
+import { useState } from 'react';
+import { useHistory } from 'react-router-dom';
+import MotionPage from '../../components/MotionPage';
+import { purchasePlan } from '../../services/revenuecat';
 import './Profile.css';
 
 const Profile: React.FC = () => {
-  const [isPremium, setIsPremium] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const history = useHistory();
+  const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'yearly'>('yearly');
+  const [isPurchasing, setIsPurchasing] = useState(false);
 
-  useEffect(() => {
-    checkPremium();
-  }, []);
-
-  const checkPremium = async () => {
-    const premium = await checkSubscriptionStatus();
-    setIsPremium(premium);
-    setLoading(false);
-  };
+  const features = [
+    {
+      icon: '💡',
+      title: 'Unlimited Tips',
+      description: 'Access all money-saving tips and strategies.'
+    },
+    {
+      icon: '🔄',
+      title: 'Full Swap Database',
+      description: '50+ product swaps to save on groceries.'
+    },
+    {
+      icon: '👨‍🍳',
+      title: 'Premium Meal Plans',
+      description: 'Exclusive batch cooking recipes for families.'
+    },
+    {
+      icon: '📈',
+      title: 'Investment Basics',
+      description: 'Complete beginner\'s guide to investing.'
+    }
+  ];
 
   const handleUpgrade = async () => {
+    if (isPurchasing) return;
+    setIsPurchasing(true);
     try {
-      const success = await purchaseSubscription('premium_monthly');
-      if (success) {
-        setIsPremium(true);
+      const success = await purchasePlan(selectedPlan);
+      if (!success) {
+        alert('Purchase did not complete. Please try again.');
       }
-    } catch (error) {
-      console.error('Error purchasing:', error);
+    } catch (error: any) {
+      const message = error?.message || 'Unable to start purchase. Check RevenueCat offerings.';
+      alert(message);
+    } finally {
+      setIsPurchasing(false);
     }
   };
 
-  const handleRestore = async () => {
-    const restored = await restorePurchases();
-    setIsPremium(restored);
-  };
-
-  const menuItems = [
-    { icon: settings, label: 'Settings', path: '/settings' },
-    { icon: helpCircle, label: 'Help & Support', path: '/help' },
-    { icon: documentText, label: 'Privacy Policy', path: '/privacy' },
-    { icon: documentText, label: 'Terms of Service', path: '/terms' }
-  ];
-
   return (
     <IonPage>
-      <IonHeader className="profile-header">
-        <IonToolbar>
-          <IonTitle>Profile</IonTitle>
-        </IonToolbar>
-      </IonHeader>
       <IonContent fullscreen className="profile-content">
-        <div className="profile-hero">
-          <div className="profile-avatar">
-            <IonIcon icon={person} className="avatar-icon" />
+        <MotionPage>
+        {/* Header */}
+        <div className="premium-header">
+          <IonButton 
+            fill="clear" 
+            className="close-button"
+            onClick={() => history.goBack()}
+          >
+            <IonIcon icon={close} />
+          </IonButton>
+          <div className="premium-icon-wrapper">
+            <IonIcon icon={star} className="premium-header-icon" />
           </div>
-          <h2 className="profile-name">Savvy Mum</h2>
-          <p className="profile-email">savvymum@example.com</p>
+          <h1 className="premium-title">Unlock SavvyMum Premium</h1>
+          <p className="premium-subtitle">Everything you need to master your family finances.</p>
         </div>
 
-        <div className="profile-subscription-section">
-          <IonCard className="subscription-card">
-            <IonCardHeader>
-              <IonCardTitle className="subscription-title">Subscription Status</IonCardTitle>
-            </IonCardHeader>
-            <IonCardContent>
-              {loading ? (
-                <div className="loading-state">Loading...</div>
-              ) : (
-                <>
-                  {isPremium ? (
-                    <div className="premium-status">
-                      <IonBadge color="success" className="premium-badge">
-                        <IonIcon icon={checkmarkCircle} style={{ fontSize: '16px', marginRight: '6px' }} />
-                        Premium Member
-                      </IonBadge>
-                      <IonText className="premium-description">
-                        You have access to all premium features
-                      </IonText>
-                    </div>
-                  ) : (
-                    <div className="free-status">
-                      <IonBadge color="medium" className="free-badge">
-                        Free Plan
-                      </IonBadge>
-                      <IonText className="free-description">
-                        Upgrade to unlock premium features and save even more
-                      </IonText>
-                      <IonButton expand="block" className="upgrade-button" onClick={handleUpgrade}>
-                        <IonIcon icon={star} slot="start" />
-                        Upgrade to Premium
-                      </IonButton>
-                    </div>
-                  )}
-                  <IonButton expand="block" fill="outline" className="restore-button" onClick={handleRestore}>
-                    Restore Purchases
-                  </IonButton>
-                </>
-              )}
-            </IonCardContent>
-          </IonCard>
+        {/* Pricing Options */}
+        <div className="pricing-section">
+          <div className="pricing-options">
+            <div 
+              className={`pricing-option ${selectedPlan === 'monthly' ? 'selected' : ''}`}
+              onClick={() => setSelectedPlan('monthly')}
+            >
+              <div className="pricing-header">
+                <span className="pricing-label">Monthly</span>
+              </div>
+              <div className="pricing-amount">£4.99</div>
+              <div className="pricing-period">/month</div>
+            </div>
+            <div 
+              className={`pricing-option ${selectedPlan === 'yearly' ? 'selected' : ''}`}
+              onClick={() => setSelectedPlan('yearly')}
+            >
+              <IonBadge color="warning" className="savings-badge">SAVE 33%</IonBadge>
+              <div className="pricing-header">
+                <span className="pricing-label">Yearly</span>
+              </div>
+              <div className="pricing-amount">£39.99</div>
+              <div className="pricing-period">/year</div>
+            </div>
+          </div>
         </div>
 
-        <div className="profile-menu-section">
-          <IonList className="profile-menu">
-            {menuItems.map((item, index) => (
-              <IonItem key={index} button className="menu-item" onClick={() => console.log(item.path)}>
-                <IonIcon icon={item.icon} slot="start" className="menu-icon" />
-                <IonLabel>{item.label}</IonLabel>
-              </IonItem>
+        {/* Features List */}
+        <div className="features-section">
+          <h3 className="features-title">What's Included</h3>
+          <div className="features-list">
+            {features.map((feature, index) => (
+              <div key={index} className="feature-item">
+                <div className="feature-icon">{feature.icon}</div>
+                <div className="feature-content">
+                  <h4 className="feature-title">{feature.title}</h4>
+                  <p className="feature-description">{feature.description}</p>
+                </div>
+                <IonIcon icon={checkmarkCircle} className="check-icon" />
+              </div>
             ))}
-            <IonItem button className="menu-item menu-item-danger" onClick={() => console.log('logout')}>
-              <IonIcon icon={logOut} slot="start" className="menu-icon" />
-              <IonLabel>Sign Out</IonLabel>
-            </IonItem>
-          </IonList>
+          </div>
         </div>
+
+        {/* CTA Button */}
+        <div className="cta-section">
+          <IonButton 
+            expand="block" 
+            className="upgrade-button"
+            onClick={handleUpgrade}
+            disabled={isPurchasing}
+          >
+            {isPurchasing ? 'Processing…' : `Start ${selectedPlan === 'yearly' ? 'Yearly' : 'Monthly'} Plan`}
+          </IonButton>
+          <p className="cta-note">Cancel anytime. Subscriptions auto-renew.</p>
+        </div>
+        </MotionPage>
       </IonContent>
     </IonPage>
   );

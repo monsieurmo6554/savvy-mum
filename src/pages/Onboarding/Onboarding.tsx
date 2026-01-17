@@ -4,7 +4,8 @@ import {
   IonButton,
   IonIcon
 } from '@ionic/react';
-import { arrowForward } from 'ionicons/icons';
+import { AnimatePresence, motion } from 'framer-motion';
+import { arrowForward, bulb, swapHorizontal, trendingUp } from 'ionicons/icons';
 import { useState } from 'react';
 import './Onboarding.css';
 
@@ -16,29 +17,29 @@ const Onboarding: React.FC = () => {
       title: 'Welcome to SavvyMum',
       subtitle: 'Money Confidence for Busy Mums',
       description: 'Practical tips to save money and grow your wealth, designed for your busy lifestyle.',
-      icon: '💰',
-      gradient: 'linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%)'
+      icon: bulb,
+      color: '#F97316'
     },
     {
       title: 'Save Money Daily',
       subtitle: 'Quick, Actionable Tips',
       description: 'Get daily money-saving tips that fit into your schedule. No overwhelming advice, just practical strategies.',
-      icon: '💡',
-      gradient: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)'
+      icon: bulb,
+      color: '#EA580C'
     },
     {
       title: 'Smart Shopping',
       subtitle: 'Find Better Alternatives',
       description: 'Discover cheaper alternatives to your regular purchases. Save money without sacrificing quality.',
-      icon: '🛒',
-      gradient: 'linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)'
+      icon: swapHorizontal,
+      color: '#F97316'
     },
     {
       title: 'Grow Your Wealth',
       subtitle: 'Learn to Invest',
       description: 'Simple, approachable investment education. Start your journey to financial independence today.',
-      icon: '📈',
-      gradient: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)'
+      icon: trendingUp,
+      color: '#EA580C'
     }
   ];
 
@@ -66,13 +67,13 @@ const Onboarding: React.FC = () => {
   return (
     <IonPage>
       <IonContent fullscreen className="onboarding-content">
-        <div className="onboarding-container" style={{ background: currentStepData.gradient }}>
+        <div className="onboarding-container">
           <div className="onboarding-header">
             {currentStep < steps.length - 1 && (
               <IonButton
                 fill="clear"
                 onClick={handleSkip}
-                style={{ '--color': 'white', opacity: 0.9 }}
+                className="skip-button"
               >
                 Skip
               </IonButton>
@@ -80,13 +81,51 @@ const Onboarding: React.FC = () => {
           </div>
 
           <div className="onboarding-content-wrapper">
-            <div className="onboarding-icon">
-              <span style={{ fontSize: '80px' }}>{currentStepData.icon}</span>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`step-${currentStep}`}
+                className="onboarding-step"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
+              >
+                <motion.div
+                  className="onboarding-icon-wrapper"
+                  style={{ color: currentStepData.color } as React.CSSProperties}
+                  initial={{ scale: 0.92, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                >
+                  <IonIcon icon={currentStepData.icon} className="onboarding-icon" />
+                </motion.div>
 
-            <h1 className="onboarding-title">{currentStepData.title}</h1>
-            <h2 className="onboarding-subtitle">{currentStepData.subtitle}</h2>
-            <p className="onboarding-description">{currentStepData.description}</p>
+                <motion.h1
+                  className="onboarding-title"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.05 }}
+                >
+                  {currentStepData.title}
+                </motion.h1>
+                <motion.h2
+                  className="onboarding-subtitle"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.1 }}
+                >
+                  {currentStepData.subtitle}
+                </motion.h2>
+                <motion.p
+                  className="onboarding-description"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.15 }}
+                >
+                  {currentStepData.description}
+                </motion.p>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="onboarding-footer">
@@ -99,24 +138,20 @@ const Onboarding: React.FC = () => {
               ))}
             </div>
 
-            <IonButton
-              expand="block"
-              onClick={handleNext}
-              className="onboarding-button"
-              style={{
-                '--background': 'white',
-                '--color': '#8B5CF6',
-                '--border-radius': '16px',
-                '--padding-top': '16px',
-                '--padding-bottom': '16px',
-                'font-weight': '600',
-                'font-size': '16px',
-                'margin-top': '32px'
-              }}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
             >
-              {currentStep === steps.length - 1 ? 'Get Started' : 'Next'}
-              <IonIcon icon={arrowForward} slot="end" style={{ marginLeft: '8px' }} />
-            </IonButton>
+              <IonButton
+                expand="block"
+                onClick={handleNext}
+                className="onboarding-button"
+              >
+                {currentStep === steps.length - 1 ? 'Get Started' : 'Next'}
+                <IonIcon icon={arrowForward} slot="end" />
+              </IonButton>
+            </motion.div>
           </div>
         </div>
       </IonContent>

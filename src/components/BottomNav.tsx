@@ -1,25 +1,20 @@
 import { IonTabBar, IonTabButton, IonLabel, IonIcon } from '@ionic/react';
-import { home, wallet, cart, restaurant, school, person } from 'ionicons/icons';
+import { home, bulb, swapHorizontal, restaurant } from 'ionicons/icons';
 import { useLocation } from 'react-router-dom';
+import './BottomNav.css';
 
 const BottomNav: React.FC = () => {
   const location = useLocation();
 
   const tabs = [
     { path: '/', icon: home, label: 'Home' },
-    { path: '/tips', icon: wallet, label: 'Tips' },
-    { path: '/shopping-swaps', icon: cart, label: 'Swaps' },
-    { path: '/batch-cooking', icon: restaurant, label: 'Cooking' },
-    { path: '/investment', icon: school, label: 'Learn' },
-    { path: '/profile', icon: person, label: 'Profile' }
+    { path: '/tips', icon: bulb, label: 'Tips' },
+    { path: '/shopping-swaps', icon: swapHorizontal, label: 'Swaps' },
+    { path: '/batch-cooking', icon: restaurant, label: 'Cooking' }
   ];
 
   return (
-    <IonTabBar slot="bottom" style={{ 
-      '--background': '#FFFFFF',
-      '--border': '1px solid #F0F0F0',
-      'box-shadow': '0 -2px 10px rgba(0,0,0,0.05)'
-    }}>
+    <IonTabBar slot="bottom" className="bottom-nav">
       {tabs.map((tab) => {
         const isActive = location.pathname === tab.path;
         return (
@@ -28,13 +23,10 @@ const BottomNav: React.FC = () => {
             tab={tab.path}
             href={tab.path}
             selected={isActive}
-            style={{
-              '--color': isActive ? '#8B5CF6' : '#9CA3AF',
-              '--color-selected': '#8B5CF6'
-            }}
+            className={`nav-tab ${isActive ? 'active' : ''}`}
           >
-            <IonIcon icon={tab.icon} />
-            <IonLabel>{tab.label}</IonLabel>
+            <IonIcon icon={tab.icon} className="nav-icon" />
+            <IonLabel className="nav-label">{tab.label}</IonLabel>
           </IonTabButton>
         );
       })}
