@@ -29,7 +29,7 @@ interface Recipe {
 const BatchCooking: React.FC = () => {
   const history = useHistory();
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
-  const { formatAmount, isItemSaved, saveItem, unsaveItem } = useApp();
+  const { formatAmount, isItemSaved, saveItem, unsaveItem, isPremium } = useApp();
 
   // Costs in GBP (will be converted based on location)
   const recipes: Recipe[] = [
@@ -162,7 +162,7 @@ const BatchCooking: React.FC = () => {
   };
 
   const handleRecipeClick = (recipe: Recipe) => {
-    if (recipe.isPremium) {
+    if (recipe.isPremium && !isPremium) {
       history.push('/profile');
     } else {
       setSelectedRecipe(recipe);
@@ -199,23 +199,26 @@ const BatchCooking: React.FC = () => {
         <div className="recipes-section">
           <h3 className="recipes-section-title">Popular Recipes</h3>
           <div className="recipes-grid">
-            {recipes.map((recipe) => (
-              <div
+            {recipes.map((recipe) => {
+              const isLocked = recipe.isPremium && !isPremium;
+              return (
+              <button
+                type="button"
                 key={recipe.id}
-                className={`recipe-card-modern ${recipe.isPremium ? 'locked' : ''}`}
+                className={`recipe-card-modern ${isLocked ? 'locked' : ''}`}
                 onClick={() => handleRecipeClick(recipe)}
               >
                 <div className="recipe-image-container">
                   <img src={recipe.image} alt={recipe.title} className="recipe-image" />
-                  {recipe.isPremium && (
+                  {isLocked && (
                     <div className="recipe-lock-overlay">
                       <IonIcon icon={lockClosed} className="recipe-lock-icon" />
                     </div>
                   )}
-                  {recipe.isPremium && (
+                  {isLocked && (
                     <span className="recipe-pro-badge">PRO</span>
                   )}
-                  {!recipe.isPremium && (
+                  {!isLocked && (
                     <button
                       className={`recipe-bookmark-btn ${isItemSaved(recipe.id, 'recipe') ? 'saved' : ''}`}
                       onClick={(e) => handleBookmark(e, recipe.id)}
@@ -229,7 +232,7 @@ const BatchCooking: React.FC = () => {
                   <p className="recipe-description">{recipe.description}</p>
 
                   {/* Why it works - Micro explanation */}
-                  {!recipe.isPremium && recipe.whyItWorks && (
+                  {(!recipe.isPremium || isPremium) && recipe.whyItWorks && (
                     <div className="recipe-why-section">
                       <p className="recipe-why-label">Why this works:</p>
                       <p className="recipe-why-text">{recipe.whyItWorks}</p>
@@ -251,8 +254,9 @@ const BatchCooking: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              </button>
+            );
+            })}
           </div>
         </div>
 
@@ -261,9 +265,10 @@ const BatchCooking: React.FC = () => {
           <p className="cooking-encouragement-text">Meal prep is self-care - you're doing great!</p>
         </div>
 
-        {/* Premium CTA */}
+        {/* Premium CTA - Only show for non-premium users */}
+        {!isPremium && (
         <div className="cooking-cta-section">
-          <div className="cooking-cta-card" onClick={() => history.push('/profile')}>
+          <button type="button" className="cooking-cta-card" onClick={() => history.push('/profile')}>
             <div className="cooking-cta-content">
               <span className="cooking-cta-badge">PRO</span>
               <div className="cooking-cta-text">
@@ -272,8 +277,9 @@ const BatchCooking: React.FC = () => {
               </div>
             </div>
             <IonIcon icon={chevronForward} className="cooking-cta-arrow" />
-          </div>
+          </button>
         </div>
+        )}
         </MotionPage>
 
         {/* Recipe Detail Modal */}

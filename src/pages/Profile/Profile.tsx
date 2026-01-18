@@ -3,19 +3,29 @@ import {
   IonPage,
   IonButton,
   IonIcon,
-  IonBadge
+  IonBadge,
+  IonSpinner
 } from '@ionic/react';
-import { star, checkmarkCircle, close } from 'ionicons/icons';
-import { useState } from 'react';
+import { star, checkmarkCircle, close, sparkles } from 'ionicons/icons';
+import { useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import MotionPage from '../../components/MotionPage';
-import { purchasePlan } from '../../services/revenuecat';
+import { purchasePlan, restorePurchases } from '../../services/revenuecat';
+import { useApp } from '../../contexts/AppContext';
 import './Profile.css';
 
 const Profile: React.FC = () => {
   const history = useHistory();
+  const { isPremium, isLoadingSubscription, refreshSubscription } = useApp();
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'yearly'>('yearly');
   const [isPurchasing, setIsPurchasing] = useState(false);
+  const [isRestoring, setIsRestoring] = useState(false);
+  const [purchaseSuccess, setPurchaseSuccess] = useState(false);
+
+  // Refresh subscription status when page loads
+  useEffect(() => {
+    refreshSubscription();
+  }, [refreshSubscription]);
 
   const features = [
     {
@@ -45,16 +55,110 @@ const Profile: React.FC = () => {
     setIsPurchasing(true);
     try {
       const success = await purchasePlan(selectedPlan);
-      if (!success) {
-        alert('Purchase did not complete. Please try again.');
+      if (success) {
+        await refreshSubscription();
+        setPurchaseSuccess(true);
+      } else {
+        // Double-check subscription status in case it succeeded
+        const isNowPremium = await refreshSubscription();
+        if (isNowPremium) {
+          setPurchaseSuccess(true);
+        } else {
+          alert('Purchase did not complete. Please try again.');
+        }
       }
     } catch (error: any) {
-      const message = error?.message || 'Unable to start purchase. Check RevenueCat offerings.';
-      alert(message);
+      // Check if user cancelled
+      if (error?.code === '1' || error?.message?.includes('cancel')) {
+        // User cancelled, do nothing
+      } else {
+        // Check subscription anyway - purchase might have succeeded
+        const isNowPremium = await refreshSubscription();
+        if (isNowPremium) {
+          setPurchaseSuccess(true);
+        } else {
+          const message = error?.message || 'Unable to complete purchase. Please try again.';
+          alert(message);
+        }
+      }
     } finally {
       setIsPurchasing(false);
     }
   };
+
+  const handleRestore = async () => {
+    if (isRestoring) return;
+    setIsRestoring(true);
+    try {
+      const restored = await restorePurchases();
+      if (restored) {
+        await refreshSubscription();
+        setPurchaseSuccess(true);
+      } else {
+        alert('No previous purchases found.');
+      }
+    } catch (error: any) {
+      alert('Unable to restore purchases. Please try again.');
+    } finally {
+      setIsRestoring(false);
+    }
+  };
+
+  // Show loading while checking subscription
+  if (isLoadingSubscription) {
+    return (
+      <IonPage>
+        <IonContent fullscreen className="profile-content">
+          <div className="loading-container">
+            <IonSpinner name="crescent" />
+          </div>
+        </IonContent>
+      </IonPage>
+    );
+  }
+
+  // Show success screen after purchase or if already premium
+  if (isPremium || purchaseSuccess) {
+    return (
+      <IonPage>
+        <IonContent fullscreen className="profile-content">
+          <MotionPage>
+            <div className="premium-success">
+              <IonButton
+                fill="clear"
+                className="close-button"
+                onClick={() => history.push('/')}
+              >
+                <IonIcon icon={close} />
+              </IonButton>
+              <div className="success-icon-wrapper">
+                <IonIcon icon={sparkles} className="success-icon" />
+              </div>
+              <h1 className="success-title">You're Premium!</h1>
+              <p className="success-subtitle">
+                Thank you for subscribing. All premium features are now unlocked.
+              </p>
+              <div className="success-features">
+                {features.map((feature, index) => (
+                  <div key={index} className="success-feature-item">
+                    <IonIcon icon={checkmarkCircle} className="success-check" />
+                    <span>{feature.title}</span>
+                  </div>
+                ))}
+              </div>
+              <IonButton
+                expand="block"
+                className="explore-button"
+                onClick={() => history.push('/')}
+              >
+                Start Exploring
+              </IonButton>
+            </div>
+          </MotionPage>
+        </IonContent>
+      </IonPage>
+    );
+  }
 
   return (
     <IonPage>
@@ -62,8 +166,8 @@ const Profile: React.FC = () => {
         <MotionPage>
         {/* Header */}
         <div className="premium-header">
-          <IonButton 
-            fill="clear" 
+          <IonButton
+            fill="clear"
             className="close-button"
             onClick={() => history.goBack()}
           >
@@ -79,7 +183,8 @@ const Profile: React.FC = () => {
         {/* Pricing Options */}
         <div className="pricing-section">
           <div className="pricing-options">
-            <div 
+            <button
+              type="button"
               className={`pricing-option ${selectedPlan === 'monthly' ? 'selected' : ''}`}
               onClick={() => setSelectedPlan('monthly')}
             >
@@ -88,8 +193,9 @@ const Profile: React.FC = () => {
               </div>
               <div className="pricing-amount">£4.99</div>
               <div className="pricing-period">/month</div>
-            </div>
-            <div 
+            </button>
+            <button
+              type="button"
               className={`pricing-option ${selectedPlan === 'yearly' ? 'selected' : ''}`}
               onClick={() => setSelectedPlan('yearly')}
             >
@@ -99,7 +205,7 @@ const Profile: React.FC = () => {
               </div>
               <div className="pricing-amount">£39.99</div>
               <div className="pricing-period">/year</div>
-            </div>
+            </button>
           </div>
         </div>
 
@@ -122,15 +228,32 @@ const Profile: React.FC = () => {
 
         {/* CTA Button */}
         <div className="cta-section">
-          <IonButton 
-            expand="block" 
+          <IonButton
+            expand="block"
             className="upgrade-button"
             onClick={handleUpgrade}
-            disabled={isPurchasing}
+            disabled={isPurchasing || isRestoring}
           >
-            {isPurchasing ? 'Processing…' : `Start ${selectedPlan === 'yearly' ? 'Yearly' : 'Monthly'} Plan`}
+            {isPurchasing ? (
+              <>
+                <IonSpinner name="crescent" className="button-spinner" />
+                <span style={{ marginLeft: '8px' }}>Processing…</span>
+              </>
+            ) : (
+              `Start ${selectedPlan === 'yearly' ? 'Yearly' : 'Monthly'} Plan`
+            )}
           </IonButton>
           <p className="cta-note">Cancel anytime. Subscriptions auto-renew.</p>
+
+          {/* Restore Purchases */}
+          <button
+            type="button"
+            className="restore-button"
+            onClick={handleRestore}
+            disabled={isPurchasing || isRestoring}
+          >
+            {isRestoring ? 'Restoring...' : 'Restore Purchases'}
+          </button>
         </div>
         </MotionPage>
       </IonContent>

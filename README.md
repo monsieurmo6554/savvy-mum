@@ -1,4 +1,4 @@
-# 💰 SavvyMum
+# SavvyMum
 
 > **Money Confidence for Busy Mums** - A mobile app helping mothers achieve financial independence through practical money-saving tips, smart shopping strategies, and approachable investment education.
 
@@ -6,16 +6,17 @@
 [![React](https://img.shields.io/badge/React-18.2-blue.svg)](https://reactjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org)
 [![Ionic](https://img.shields.io/badge/Ionic-8.6-purple.svg)](https://ionicframework.com)
+[![RevenueCat](https://img.shields.io/badge/RevenueCat-8.0-green.svg)](https://revenuecat.com)
 
 ---
 
-## 📱 Overview
+## Overview
 
 **SavvyMum** is a cross-platform mobile application built for the [RevenueCat Shipyard Creator Contest](https://shipyard.revenuecat.com), specifically designed for **Rebecca Louise's** community of busy mums seeking financial independence.
 
 The app provides practical, actionable financial guidance that fits into a busy mum's schedule, covering everything from everyday money-saving tips to beginner-friendly investment education.
 
-### 🎯 Problem Statement
+### Problem Statement
 
 Busy mums often struggle with:
 - **Limited time** to research money-saving strategies
@@ -23,7 +24,7 @@ Busy mums often struggle with:
 - **Lack of practical** guidance tailored to their lifestyle
 - **Need for financial independence** without complexity
 
-### ✨ Solution
+### Solution
 
 SavvyMum delivers:
 - **Quick, actionable tips** that save money immediately
@@ -35,51 +36,86 @@ SavvyMum delivers:
 
 ---
 
-## 🚀 Features
+## Features
 
 ### Free Tier
-- ✅ Daily money-saving tips (limited)
-- ✅ Basic shopping swap suggestions
-- ✅ Simple cost comparison tool
-- ✅ Basic batch cooking meal plans
-- ✅ First investment lesson
+- Daily money-saving tips (limited selection)
+- Basic shopping swap suggestions (3 swaps)
+- Simple batch cooking recipes (3 recipes)
+- Save/bookmark functionality
+- Weekly reflection check-ins
+- Multi-currency support (GBP, USD, EUR)
 
-### Premium ($4.99/month or $39.99/year)
-- 🎯 **Unlimited** money-saving tips
-- 🎯 **Advanced** shopping swap database
-- 🎯 **Personalized** batch cooking meal plans
-- 🎯 **Detailed** cost comparison analytics
-- 🎯 **Complete** investment basics course
-- 🎯 **Home renovation** savings calculator
-- 🎯 **Priority** support
-- 🎯 **Exclusive** content from Rebecca Louise
+### Premium (£4.99/month or £39.99/year)
+- **Unlimited** money-saving tips (50+)
+- **Full** shopping swap database (50+ swaps)
+- **Complete** batch cooking meal plans (50+ recipes)
+- **Investment basics** course
+- **All future content** updates
+- **Priority** support
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
-- **React 18.2** - UI framework
-- **TypeScript 5.3** - Type safety
-- **Ionic React 8.6** - Mobile UI components
-- **Vite 5.0** - Build tool
+- **React 18.2** - UI framework with functional components and hooks
+- **TypeScript 5.3** - Type safety and enhanced developer experience
+- **Ionic React 8.6** - Native-quality mobile UI components
+- **Vite 5.0** - Fast build tool and dev server
+
+### State Management
+- **React Context API** - Global state for subscriptions, saved items, and user preferences
+- **Local Storage** - Persistent data via Capacitor Preferences
 
 ### Mobile
 - **Capacitor 7.0** - Cross-platform native runtime
-- **iOS 14+** support
-- **Android** support
+- **iOS 14+** - Full support with safe area handling
+- **Android API 21+** - Full support with Kotlin 1.9.22
+
+### Capacitor Plugins
+| Plugin | Version | Purpose |
+|--------|---------|---------|
+| @capacitor/app | 7.1.1 | App lifecycle management |
+| @capacitor/haptics | 7.0.3 | Haptic feedback |
+| @capacitor/keyboard | 7.0.4 | Keyboard handling |
+| @capacitor/local-notifications | 7.0.4 | Local notifications |
+| @capacitor/preferences | 7.0.3 | Persistent storage |
+| @capacitor/push-notifications | 7.0.4 | Push notifications |
+| @capacitor/splash-screen | 7.0.4 | Splash screen control |
+| @capacitor/status-bar | 7.0.4 | Status bar styling |
+| @revenuecat/purchases-capacitor | 8.0.0 | In-app purchases |
 
 ### Backend & Services
-- **Supabase** - Database & authentication
+- **Supabase** - Database & authentication (optional)
 - **RevenueCat** - Subscription management & monetization
 
-### Development
+### Development Tools
 - **CocoaPods** - iOS dependency management
-- **Gradle** - Android build system
+- **Gradle** - Android build system (JVM target 17)
+- **Kotlin 1.9.22** - Android Kotlin support
 
 ---
 
-## 📋 Prerequisites
+## App Configuration
+
+### Bundle Identifier
+```
+com.dealfusion.savvymum
+```
+
+### RevenueCat Configuration
+
+| Setting | Value |
+|---------|-------|
+| Entitlement Identifier | `SavvyMum Pro` |
+| Monthly Product ID | `savvymum_monthly` |
+| Annual Product ID | `savvymum_annual` |
+| Offering ID | `default` |
+
+---
+
+## Prerequisites
 
 Before you begin, ensure you have:
 
@@ -87,12 +123,13 @@ Before you begin, ensure you have:
 - **Xcode** 14+ (for iOS development)
 - **Android Studio** (for Android development)
 - **CocoaPods** (for iOS dependencies)
+- **Java 17** (for Android - JVM target compatibility)
+- **RevenueCat account** (for monetization)
 - **Supabase account** (optional - app works with mock data)
-- **RevenueCat account** (optional - for monetization)
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone & Install
 
@@ -106,16 +143,11 @@ npm install
 
 Create a `.env` file in the root directory:
 
-```bash
-cp .env.example .env
-```
-
-Add your credentials (optional - app works without them):
-
 ```env
 VITE_SUPABASE_URL=your_supabase_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-VITE_REVENUECAT_API_KEY=your_revenuecat_api_key
+VITE_REVENUECAT_IOS_API_KEY=your_revenuecat_ios_api_key
+VITE_REVENUECAT_ANDROID_API_KEY=your_revenuecat_android_api_key
 ```
 
 ### 3. Development
@@ -131,186 +163,311 @@ npm run build
 ### 4. iOS Setup
 
 ```bash
-# Add iOS platform
-npx cap add ios
+# Build and sync to iOS
+npm run build && npx cap sync ios
 
-# Sync and open in Xcode
-npm run cap:ios
+# Open in Xcode
+npx cap open ios
 ```
 
-Then in Xcode:
+In Xcode:
 1. Select your target device/simulator
-2. Build and run (⌘R)
+2. Ensure signing is configured
+3. Build and run (Cmd+R)
 
 ### 5. Android Setup
 
 ```bash
-# Add Android platform
-npx cap add android
+# Build and sync to Android
+npm run build && npx cap sync android
 
-# Sync and open in Android Studio
-npm run cap:android
+# Open in Android Studio
+npx cap open android
 ```
+
+In Android Studio:
+1. Wait for Gradle sync to complete
+2. Select your target device/emulator
+3. Run the app
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 savvymum/
 ├── src/
-│   ├── pages/              # App screens
-│   │   ├── Home.tsx        # Main dashboard
-│   │   ├── Tips/           # Money-saving tips
-│   │   ├── ShoppingSwaps/  # Shopping alternatives
-│   │   ├── BatchCooking/   # Meal planning
-│   │   ├── CostComparison/ # Price comparison
-│   │   ├── Investment/     # Investment education
-│   │   └── Profile/        # User profile & subscription
-│   ├── services/           # Business logic
-│   │   ├── supabase.ts     # Database & API
-│   │   └── revenuecat.ts   # Monetization
-│   ├── types/              # TypeScript definitions
-│   └── App.tsx             # Root component
-├── ios/                    # iOS native project
-├── android/                # Android native project
-├── dist/                   # Built web assets
-└── capacitor.config.ts     # Capacitor configuration
+│   ├── components/           # Reusable components
+│   │   ├── BottomNav.tsx     # Bottom navigation bar
+│   │   ├── BottomNav.css
+│   │   └── MotionPage.tsx    # Page transition animations
+│   ├── contexts/             # React Context providers
+│   │   └── AppContext.tsx    # Global app state (subscriptions, saved items)
+│   ├── pages/                # App screens
+│   │   ├── Home.tsx          # Main dashboard
+│   │   ├── Home.css
+│   │   ├── Onboarding/       # Onboarding flow
+│   │   ├── Tips/             # Money-saving tips
+│   │   ├── ShoppingSwaps/    # Shopping alternatives
+│   │   ├── BatchCooking/     # Meal planning
+│   │   ├── Saved/            # Saved/bookmarked items
+│   │   ├── CostComparison/   # Price comparison
+│   │   ├── Investment/       # Investment education
+│   │   └── Profile/          # Premium subscription page
+│   ├── services/             # Business logic
+│   │   ├── supabase.ts       # Database & API
+│   │   └── revenuecat.ts     # Monetization & subscriptions
+│   ├── styles/               # Global styles
+│   ├── utils/                # Utility functions
+│   ├── App.tsx               # Root component with routing
+│   ├── App.css
+│   └── index.css             # Global CSS reset & utilities
+├── ios/                      # iOS native project
+│   └── App/
+│       ├── App/
+│       │   ├── Assets.xcassets/  # App icons & splash
+│       │   └── Info.plist
+│       └── Podfile
+├── android/                  # Android native project
+│   ├── app/
+│   │   └── src/main/java/com/dealfusion/savvymum/
+│   └── build.gradle
+├── resources/                # Icon source files
+├── dist/                     # Built web assets
+├── capacitor.config.ts       # Capacitor configuration
+├── vite.config.ts            # Vite build configuration
+├── tsconfig.json             # TypeScript configuration
+└── package.json
 ```
 
 ---
 
-## 🗄️ Database Schema
+## Key Features Implementation
 
-The app uses Supabase for data storage. See `src/services/supabase.ts` for the complete SQL schema.
+### Subscription State Management
 
-### Key Tables
-- `money_tips` - Money-saving tips and advice
-- `shopping_swaps` - Product alternatives database
-- `meal_plans` - Batch cooking recipes
-- `cost_comparisons` - Price comparison data
-- `investment_lessons` - Educational content
-- `user_progress` - User learning progress
+The app uses React Context (`AppContext.tsx`) for global state:
+
+```typescript
+const { isPremium, refreshSubscription } = useApp();
+```
+
+- `isPremium` - Boolean indicating subscription status
+- `refreshSubscription()` - Function to check/update subscription status
+- Automatically checks status on app launch
+- Updates immediately after successful purchase
+
+### Save/Bookmark System
+
+Users can save tips, swaps, and recipes:
+
+```typescript
+const { isItemSaved, saveItem, unsaveItem, getSavedCount } = useApp();
+```
+
+- Persisted via Capacitor Preferences
+- Accessible from dedicated Saved page
+- Badge counts shown throughout app
+
+### Multi-Currency Support
+
+Automatic currency detection and formatting:
+
+```typescript
+const { formatAmount, currencySymbol } = useApp();
+// formatAmount(15) => "£15.00" or "$15.00" or "€15.00"
+```
+
+### Premium Content Gating
+
+Content is locked/unlocked based on subscription:
+
+```typescript
+const isLocked = item.isPremium && !isPremium;
+```
+
+- Locked items show PRO badge
+- Tapping locked items navigates to subscription page
+- Premium users see all content unlocked
 
 ---
 
-## 💳 Monetization
+## RevenueCat Integration
 
-### RevenueCat Integration
+### Setup in RevenueCat Dashboard
 
-The app uses RevenueCat for subscription management:
+1. **Create App** with bundle ID `com.dealfusion.savvymum`
 
-1. **Create products** in RevenueCat dashboard:
-   - Premium Monthly: $4.99/month
-   - Premium Yearly: $39.99/year
+2. **Create Products**:
+   - `savvymum_monthly` - £4.99/month subscription
+   - `savvymum_annual` - £39.99/year subscription
 
-2. **Create entitlement**: `premium`
+3. **Create Entitlement**: `SavvyMum Pro`
 
-3. **Link products** to the entitlement
+4. **Create Offering**: `default` with both products
 
-4. **Add API key** to `.env`
+5. **Add API Keys** to your `.env` file
 
-### Subscription Flow
+### Purchase Flow
 
-- Free users see limited content
-- Premium content is gated
-- In-app purchase flow via RevenueCat
-- Restore purchases functionality
+```typescript
+// Purchase
+const success = await purchasePlan('yearly'); // or 'monthly'
+
+// Restore
+const restored = await restorePurchases();
+
+// Check status
+const isPremium = await checkSubscriptionStatus();
+```
 
 ---
 
-## 🧪 Development
+## Styling & Design
 
-### Available Scripts
+### Design System
+
+- **Primary Color**: Orange (#F97316)
+- **Success Color**: Teal (#14B8A6)
+- **Font**: SF Pro Display (system font)
+- **Border Radius**: 16px for cards
+- **Shadows**: Subtle, layered shadows
+
+### iOS Optimizations
+
+- Safe area insets for notch/home indicator
+- `touch-action: manipulation` for responsive taps
+- Native-style bottom tab bar
+- Smooth page transitions
+
+### CSS Architecture
+
+- Global styles in `index.css`
+- Component-specific CSS files
+- CSS custom properties for theming
+- Responsive padding for bottom nav
+
+---
+
+## Development Commands
 
 ```bash
-npm run dev          # Start dev server
-npm run build        # Build for production
-npm run preview      # Preview production build
-npm run sync         # Sync web assets to native
-npm run ios          # Run on iOS
-npm run android      # Run on Android
-npm run cap:ios      # Open iOS in Xcode
-npm run cap:android  # Open Android in Android Studio
+# Development
+npm run dev              # Start dev server (http://localhost:5173)
+npm run build            # Build for production
+npm run preview          # Preview production build
+
+# iOS
+npm run build && npx cap sync ios    # Build and sync
+npx cap open ios                      # Open Xcode
+
+# Android
+npm run build && npx cap sync android # Build and sync
+npx cap open android                   # Open Android Studio
+
+# General
+npx cap sync            # Sync web assets to native projects
 ```
 
-### Mock Data
+---
 
-The app includes mock data for development. When Supabase credentials are not configured, the app automatically uses mock data, allowing you to:
+## Troubleshooting
 
-- Test all features without backend setup
-- Develop offline
-- Demo the app without dependencies
+### iOS Issues
+
+**Double-tap required for buttons**
+- Ensure buttons use `touch-action: manipulation`
+- Check `index.css` for iOS tap handling fixes
+
+**Content hidden behind bottom nav**
+- Global padding applied via `ion-tabs ion-content::part(scroll)`
+
+**RevenueCat products not loading**
+- Verify bundle ID matches App Store Connect
+- Check API key is correct
+- Ensure products are approved in sandbox
+
+### Android Issues
+
+**Kotlin JVM target error**
+- Ensure `build.gradle` has JVM target set to 17
+- Run `./gradlew clean` and rebuild
+
+**App crashes on launch**
+- Verify `MainActivity.java` has correct package name
+- Check for any missing dependencies
+
+### RevenueCat Issues
+
+**"Purchase did not complete"**
+- Verify entitlement identifier matches (`SavvyMum Pro`)
+- Check product IDs match dashboard
+- Test with sandbox account
 
 ---
 
-## 🎨 Design Philosophy
-
-- **Mobile-first**: Optimized for on-the-go usage
-- **Time-efficient**: Quick access to actionable tips
-- **Non-intimidating**: Simple, approachable financial guidance
-- **Beautiful UI**: Modern, clean interface using Ionic components
-- **Accessible**: Easy navigation for busy users
-
----
-
-## 📱 Platform Support
+## Platform Support
 
 | Platform | Version | Status |
 |----------|---------|--------|
-| iOS      | 14.0+   | ✅ Supported |
-| Android  | API 21+ | ✅ Supported |
+| iOS      | 14.0+   | Supported |
+| Android  | API 21+ | Supported |
 
 ---
 
-## 🔒 Security & Privacy
+## Security & Privacy
 
 - **Row Level Security (RLS)** enabled in Supabase
-- **User authentication** via Supabase Auth
 - **Secure API keys** via environment variables
-- **No data collection** without user consent
+- **Local storage** for user preferences
+- **No tracking** without consent
 - **GDPR compliant** data handling
 
 ---
 
-## 🚧 Roadmap
+## Roadmap
 
-### Phase 1 (Current)
+### Phase 1 (Complete)
 - [x] Core app structure
-- [x] Money-saving tips
-- [x] Shopping swaps
-- [x] Batch cooking
-- [x] Cost comparison
-- [x] Investment basics
-- [x] RevenueCat integration
+- [x] Money-saving tips with detail modals
+- [x] Shopping swaps with comparisons
+- [x] Batch cooking recipes
+- [x] Save/bookmark functionality
+- [x] Multi-currency support
+- [x] RevenueCat subscription integration
+- [x] Premium content gating
+- [x] Onboarding flow
+- [x] iOS & Android deployment
 
 ### Phase 2 (Future)
 - [ ] User authentication
+- [ ] Push notifications for tips
 - [ ] Social sharing features
-- [ ] Push notifications
-- [ ] Advanced analytics
 - [ ] Community features
+- [ ] Personalized recommendations
 - [ ] Home renovation calculator
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-This project is built for the RevenueCat Shipyard Creator Contest. For questions or issues:
+This project is built for the RevenueCat Shipyard Creator Contest.
 
-1. Check the [Setup Guide](./SETUP_GUIDE.md)
+For questions or issues:
+1. Check this README
 2. Review [Capacitor Docs](https://capacitorjs.com/docs)
 3. Check [Ionic Docs](https://ionicframework.com/docs)
+4. Check [RevenueCat Docs](https://docs.revenuecat.com)
 
 ---
 
-## 📄 License
+## License
 
 This project is created for the RevenueCat Shipyard Creator Contest. All rights reserved.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Rebecca Louise** - For the inspiring brief and community focus
 - **RevenueCat** - For the hackathon platform and monetization tools
@@ -319,28 +476,19 @@ This project is created for the RevenueCat Shipyard Creator Contest. All rights 
 
 ---
 
-## 📞 Support
+## Hackathon Submission
 
-For issues or questions:
-- Check the [Setup Guide](./SETUP_GUIDE.md)
-- Review the [Capacitor documentation](https://capacitorjs.com/docs)
-- Visit the [RevenueCat Shipyard website](https://shipyard.revenuecat.com)
-
----
-
-## 🏆 Hackathon Submission
-
-**Contest**: RevenueCat Shipyard Creator Contest  
-**Creator Brief**: Rebecca Louise - Money Confidence for Busy Mums  
-**Submission Date**: February 12, 2026  
+**Contest**: RevenueCat Shipyard Creator Contest
+**Creator Brief**: Rebecca Louise - Money Confidence for Busy Mums
+**Bundle ID**: com.dealfusion.savvymum
 **Platform**: iOS & Android
 
 ---
 
 <div align="center">
 
-**Built with ❤️ for busy mums everywhere**
+**Built with love for busy mums everywhere**
 
-[⬆ Back to Top](#-savvymum)
+[Back to Top](#savvymum)
 
 </div>

@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { Preferences } from '@capacitor/preferences';
 import { detectCurrency, CurrencyCode, getCurrencyInfo, formatConvertedAmount } from '../utils/currency';
+import { checkSubscriptionStatus } from '../services/revenuecat';
 
 interface SavedItem {
   id: number;
@@ -19,6 +20,8 @@ interface AppState {
   savedItems: SavedItem[];
   weeklyReflections: WeeklyReflection[];
   encouragementShown: boolean;
+  isPremium: boolean;
+  isLoadingSubscription: boolean;
 }
 
 interface AppContextType extends AppState {
@@ -38,6 +41,9 @@ interface AppContextType extends AppState {
 
   // Encouragement
   markEncouragementShown: () => void;
+
+  // Subscription
+  refreshSubscription: () => Promise<boolean>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -58,7 +64,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
     savedItems: [],
     weeklyReflections: [],
     encouragementShown: false,
+    isPremium: false,
+    isLoadingSubscription: true,
   });
+
+  // Check subscription status
+  const refreshSubscription = useCallback(async (): Promise<boolean> => {
+    try {
+      const isPremium = await checkSubscriptionStatus();
+      setState(prev => ({
+        ...prev,
+        isPremium,
+        isLoadingSubscription: false,
+      }));
+      return isPremium;
+    } catch (error) {
+      console.error('Error checking subscription:', error);
+      setState(prev => ({
+        ...prev,
+        isLoadingSubscription: false,
+      }));
+      return false;
+    }
+  }, []);
+
+  // Check subscription on mount
+  useEffect(() => {
+    refreshSubscription();
+  }, [refreshSubscription]);
 
   // Load state from storage on mount
   useEffect(() => {
@@ -171,6 +204,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         getThisWeeksReflection,
         setWeeklyReflection,
         markEncouragementShown,
+        refreshSubscription,
       }}
     >
       {children}

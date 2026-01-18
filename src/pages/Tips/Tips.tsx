@@ -30,7 +30,7 @@ const Tips: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedTip, setSelectedTip] = useState<Tip | null>(null);
   const history = useHistory();
-  const { formatAmount, isItemSaved, saveItem, unsaveItem, getSavedCount } = useApp();
+  const { formatAmount, isItemSaved, saveItem, unsaveItem, getSavedCount, isPremium } = useApp();
 
   const categories = ['All', 'Grocery', 'Cooking', 'Bills', 'Lifestyle'];
 
@@ -151,7 +151,7 @@ const Tips: React.FC = () => {
   };
 
   const handleTipClick = (tip: Tip) => {
-    if (tip.isPremium) {
+    if (tip.isPremium && !isPremium) {
       history.push('/profile');
     } else {
       setSelectedTip(tip);
@@ -188,15 +188,18 @@ const Tips: React.FC = () => {
 
           {/* Tips List */}
           <div className="tips-list">
-            {filteredTips.map((tip) => (
-              <div
+            {filteredTips.map((tip) => {
+              const isLocked = tip.isPremium && !isPremium;
+              return (
+              <button
+                type="button"
                 key={tip.id}
-                className={`tip-card-modern ${tip.isPremium ? 'locked' : ''}`}
+                className={`tip-card-modern ${isLocked ? 'locked' : ''}`}
                 onClick={() => handleTipClick(tip)}
               >
               <div className="tip-image-container">
                 <img src={tip.image} alt={tip.title} className="tip-image" />
-                {tip.isPremium && (
+                {isLocked && (
                   <div className="tip-lock-overlay">
                     <IonIcon icon={lockClosed} className="lock-icon" />
                   </div>
@@ -205,8 +208,10 @@ const Tips: React.FC = () => {
               <div className="tip-content-modern">
                 <div className="tip-header-modern">
                   <h3 className="tip-title-modern">{tip.title}</h3>
-                  {tip.isPremium ? (
+                  {isLocked ? (
                     <span className="premium-tag">PRO</span>
+                  ) : tip.isPremium && isPremium ? (
+                    <span className="premium-tag unlocked">UNLOCKED</span>
                   ) : (
                     <button
                       className={`bookmark-btn ${isItemSaved(tip.id, 'tip') ? 'saved' : ''}`}
@@ -219,7 +224,7 @@ const Tips: React.FC = () => {
                 <p className="tip-desc-modern">{tip.description}</p>
 
                 {/* Why it works - Micro explanation */}
-                {!tip.isPremium && (
+                {(!tip.isPremium || isPremium) && tip.whyItWorks && (
                   <div className="tip-why-section">
                     <p className="tip-why-label">Why this works:</p>
                     <p className="tip-why-text">{tip.whyItWorks}</p>
@@ -233,8 +238,9 @@ const Tips: React.FC = () => {
                   <span className="tip-category-tag">{tip.category}</span>
                 </div>
               </div>
-              </div>
-            ))}
+              </button>
+            );
+            })}
           </div>
 
         {/* Encouragement */}
@@ -242,9 +248,10 @@ const Tips: React.FC = () => {
           <p className="encouragement-text">Nice work exploring these tips - small wins add up!</p>
         </div>
 
-        {/* Premium CTA */}
+        {/* Premium CTA - Only show for non-premium users */}
+        {!isPremium && (
         <div className="premium-cta-section">
-          <div className="premium-cta-card" onClick={() => history.push('/profile')}>
+          <button type="button" className="premium-cta-card" onClick={() => history.push('/profile')}>
             <div className="premium-cta-content">
               <span className="premium-cta-badge">PRO</span>
               <div className="premium-cta-text">
@@ -253,8 +260,9 @@ const Tips: React.FC = () => {
               </div>
             </div>
             <IonIcon icon={chevronForward} className="premium-cta-arrow" />
-          </div>
+          </button>
         </div>
+        )}
         </MotionPage>
 
         {/* Tip Detail Modal */}

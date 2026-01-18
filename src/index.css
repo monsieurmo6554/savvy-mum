@@ -43,12 +43,24 @@ body {
   outline-offset: 2px;
 }
 
-/* Remove default button styles */
+/* Remove default button styles and fix iOS tap delay */
 button {
   font-family: inherit;
   cursor: pointer;
   border: none;
   background: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: inherit;
+}
+
+/* Ensure buttons respond immediately on iOS */
+button:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+  transition: transform 0.1s ease, opacity 0.1s ease;
 }
 
 /* Remove default anchor styles */
@@ -84,5 +96,62 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* iOS tap handling fixes for Ionic components */
+ion-card[button] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+ion-card[button]:active {
+  opacity: 0.9;
+}
+
+/* Fix for clickable card elements */
+.tip-card-modern,
+.recipe-card-modern,
+.swap-card-modern,
+.premium-cta-card,
+.cooking-cta-card,
+.unlock-card,
+.pricing-option,
+.feature-nav-item,
+.saved-items-section,
+.see-all-link {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+/* Active state feedback for better iOS responsiveness */
+.tip-card-modern:active,
+.recipe-card-modern:active,
+.swap-card-modern:active,
+.premium-cta-card:active,
+.cooking-cta-card:active,
+.unlock-card:active,
+.pricing-option:active,
+.feature-nav-item:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+/* ============================================
+   GLOBAL STYLES FOR BOTTOM NAV
+   ============================================ */
+
+/* MotionPage wrapper */
+.motion-page-wrapper {
+  display: block;
+  width: 100%;
+}
+
+/* Safe area handling for iOS */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  ion-tab-bar {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }

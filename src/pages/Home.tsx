@@ -27,7 +27,8 @@ const Home: React.FC = () => {
     formatAmount,
     getSavedCount,
     getThisWeeksReflection,
-    setWeeklyReflection
+    setWeeklyReflection,
+    isPremium
   } = useApp();
 
   const getGreeting = () => {
@@ -161,7 +162,8 @@ const Home: React.FC = () => {
         {/* Feature Navigation */}
         <div className="features-nav">
           {features.map((feature, index) => (
-            <div
+            <button
+              type="button"
               key={index}
               className="feature-nav-item"
               onClick={() => history.push(feature.path)}
@@ -170,13 +172,13 @@ const Home: React.FC = () => {
                 <IonIcon icon={feature.icon} />
               </div>
               <span className="feature-nav-label">{feature.label}</span>
-            </div>
+            </button>
           ))}
         </div>
 
         {/* Saved Items Indicator */}
         {savedItemsCount > 0 && (
-          <div className="saved-items-section" onClick={() => history.push('/saved')}>
+          <button type="button" className="saved-items-section" onClick={() => history.push('/saved')}>
             <IonIcon icon={bookmark} className="saved-icon" />
             <div className="saved-items-content">
               <p className="saved-items-text">
@@ -185,19 +187,19 @@ const Home: React.FC = () => {
               <p className="saved-items-subtext">Tap to view</p>
             </div>
             <IonIcon icon={chevronForward} className="saved-chevron" />
-          </div>
+          </button>
         )}
 
         {/* Today's Tip */}
         <div className="todays-tip-section">
           <div className="section-header">
             <h3 className="section-title">Today's Tip</h3>
-            <span className="see-all-link" onClick={() => history.push('/tips')}>
+            <button type="button" className="see-all-link" onClick={() => history.push('/tips')}>
               See all
               <IonIcon icon={chevronForward} />
-            </span>
+            </button>
           </div>
-          <IonCard className="tip-card" onClick={() => history.push('/tips')}>
+          <IonCard className="tip-card" button onClick={() => history.push('/tips')}>
             <IonCardContent>
               <div className="tip-card-content">
                 <div className="tip-image-wrapper">
@@ -253,9 +255,10 @@ const Home: React.FC = () => {
           </IonCard>
         </div>
 
-        {/* Premium Card */}
+        {/* Premium Card - Only show for non-premium users */}
+        {!isPremium && (
         <div className="premium-card-section">
-          <IonCard className="premium-card" onClick={() => history.push('/profile')}>
+          <IonCard className="premium-card" button onClick={() => history.push('/profile')}>
             <IonCardContent>
               <div className="premium-card-content">
                 <div className="premium-icon-container">
@@ -270,6 +273,7 @@ const Home: React.FC = () => {
             </IonCardContent>
           </IonCard>
         </div>
+        )}
         </MotionPage>
       </IonContent>
     </IonPage>

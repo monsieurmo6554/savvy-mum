@@ -36,7 +36,7 @@ const ShoppingSwaps: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSwap, setSelectedSwap] = useState<Swap | null>(null);
   const history = useHistory();
-  const { formatAmount, currencySymbol, isItemSaved, saveItem, unsaveItem } = useApp();
+  const { formatAmount, currencySymbol, isItemSaved, saveItem, unsaveItem, isPremium } = useApp();
 
   // Amounts in GBP (will be converted based on location)
   const swaps: Swap[] = [
@@ -139,7 +139,7 @@ const ShoppingSwaps: React.FC = () => {
   };
 
   const handleSwapClick = (swap: Swap) => {
-    if (swap.isLocked) {
+    if (swap.isLocked && !isPremium) {
       history.push('/profile');
     } else {
       setSelectedSwap(swap);
@@ -192,15 +192,18 @@ const ShoppingSwaps: React.FC = () => {
 
         {/* Swap Cards */}
         <div className="swaps-list">
-          {filteredSwaps.map((swap) => (
-            <div
+          {filteredSwaps.map((swap) => {
+            const isLocked = swap.isLocked && !isPremium;
+            return (
+            <button
+              type="button"
               key={swap.id}
-              className={`swap-card-modern ${swap.isLocked ? 'locked' : ''}`}
+              className={`swap-card-modern ${isLocked ? 'locked' : ''}`}
               onClick={() => handleSwapClick(swap)}
             >
               <div className="swap-header">
                 <span className="swap-category-badge">{swap.category}</span>
-                {!swap.isLocked && (
+                {!isLocked && (
                   <button
                     className={`swap-bookmark-btn ${isItemSaved(swap.id, 'swap') ? 'saved' : ''}`}
                     onClick={(e) => handleBookmark(e, swap.id)}
@@ -226,7 +229,7 @@ const ShoppingSwaps: React.FC = () => {
                     <span className="product-label">Instead of</span>
                     <span className="product-name">{swap.original.name}</span>
                     <span className="product-price original">
-                      {swap.isLocked ? `${currencySymbol}•.••` : formatAmount(swap.original.priceGBP)}
+                      {isLocked ? `${currencySymbol}•.••` : formatAmount(swap.original.priceGBP)}
                     </span>
                   </div>
                 </div>
@@ -251,14 +254,14 @@ const ShoppingSwaps: React.FC = () => {
                     <span className="product-label">Try this</span>
                     <span className="product-name">{swap.swap.name}</span>
                     <span className="product-price swap">
-                      {swap.isLocked ? `${currencySymbol}•.••` : formatAmount(swap.swap.priceGBP)}
+                      {isLocked ? `${currencySymbol}•.••` : formatAmount(swap.swap.priceGBP)}
                     </span>
                   </div>
                 </div>
               </div>
 
               {/* Why it works - Micro explanation */}
-              {!swap.isLocked && swap.whyItWorks && (
+              {!isLocked && swap.whyItWorks && (
                 <div className="swap-why-section">
                   <p className="swap-why-label">Why this works:</p>
                   <p className="swap-why-text">{swap.whyItWorks}</p>
@@ -268,12 +271,13 @@ const ShoppingSwaps: React.FC = () => {
               {/* Savings Footer */}
               <div className="swap-savings-footer">
                 <span className="savings-label">You save</span>
-                <span className={`savings-amount ${swap.isLocked ? 'locked' : ''}`}>
-                  {swap.isLocked ? `${currencySymbol}•.••` : formatAmount(swap.savingsGBP)}
+                <span className={`savings-amount ${isLocked ? 'locked' : ''}`}>
+                  {isLocked ? `${currencySymbol}•.••` : formatAmount(swap.savingsGBP)}
                 </span>
               </div>
-            </div>
-          ))}
+            </button>
+          );
+          })}
         </div>
 
         {/* Encouragement */}
@@ -281,9 +285,10 @@ const ShoppingSwaps: React.FC = () => {
           <p className="encouragement-text">Every swap counts - you're making smart choices!</p>
         </div>
 
-        {/* Unlock More */}
+        {/* Unlock More - Only show for non-premium users */}
+        {!isPremium && (
         <div className="unlock-section">
-          <div className="unlock-card" onClick={() => history.push('/profile')}>
+          <button type="button" className="unlock-card" onClick={() => history.push('/profile')}>
             <div className="unlock-content">
               <span className="unlock-badge">PRO</span>
               <div className="unlock-text">
@@ -292,8 +297,9 @@ const ShoppingSwaps: React.FC = () => {
               </div>
             </div>
             <IonIcon icon={chevronForward} className="unlock-arrow" />
-          </div>
+          </button>
         </div>
+        )}
         </MotionPage>
 
         {/* Swap Detail Modal */}

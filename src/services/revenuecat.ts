@@ -37,10 +37,13 @@ export const checkSubscriptionStatus = async (): Promise<boolean> => {
     // Return false if RevenueCat is not configured
     return false;
   }
-  
+
   try {
     const { customerInfo } = await Purchases.getCustomerInfo();
-    return customerInfo.entitlements.active['pro'] !== undefined;
+    // Check for 'pro' entitlement first, then fall back to any active entitlement
+    const hasProEntitlement = customerInfo.entitlements.active['SavvyMum Pro'] !== undefined;
+    const hasAnyEntitlement = Object.keys(customerInfo.entitlements.active).length > 0;
+    return hasProEntitlement || hasAnyEntitlement;
   } catch (error) {
     console.error('Error checking subscription:', error);
     return false;
@@ -55,15 +58,18 @@ export const purchaseSubscription = async (packageId: string) => {
   }
   try {
     const { current } = await Purchases.getOfferings();
-    
+
     if (current) {
       const packageToPurchase = current.availablePackages.find(
         pkg => pkg.identifier === packageId
       );
-      
+
       if (packageToPurchase) {
         const { customerInfo } = await Purchases.purchasePackage({ aPackage: packageToPurchase });
-        return customerInfo.entitlements.active['pro'] !== undefined;
+        // Check for 'pro' entitlement first, then fall back to any active entitlement
+        const hasProEntitlement = customerInfo.entitlements.active['SavvyMum Pro'] !== undefined;
+        const hasAnyEntitlement = Object.keys(customerInfo.entitlements.active).length > 0;
+        return hasProEntitlement || hasAnyEntitlement;
       }
     }
     return false;
@@ -107,7 +113,10 @@ export const purchasePlan = async (plan: PlanType) => {
 
     const packageToPurchase = pickPackageForPlan(current.availablePackages, plan);
     const { customerInfo } = await Purchases.purchasePackage({ aPackage: packageToPurchase });
-    return customerInfo.entitlements.active['pro'] !== undefined;
+    // Check for 'pro' entitlement first, then fall back to any active entitlement
+    const hasProEntitlement = customerInfo.entitlements.active['SavvyMum Pro'] !== undefined;
+    const hasAnyEntitlement = Object.keys(customerInfo.entitlements.active).length > 0;
+    return hasProEntitlement || hasAnyEntitlement;
   } catch (error) {
     console.error('Error purchasing plan:', error);
     throw error;
@@ -122,7 +131,10 @@ export const restorePurchases = async (): Promise<boolean> => {
   }
   try {
     const { customerInfo } = await Purchases.restorePurchases();
-    return customerInfo.entitlements.active['pro'] !== undefined;
+    // Check for 'pro' entitlement first, then fall back to any active entitlement
+    const hasProEntitlement = customerInfo.entitlements.active['SavvyMum Pro'] !== undefined;
+    const hasAnyEntitlement = Object.keys(customerInfo.entitlements.active).length > 0;
+    return hasProEntitlement || hasAnyEntitlement;
   } catch (error) {
     console.error('Error restoring purchases:', error);
     return false;

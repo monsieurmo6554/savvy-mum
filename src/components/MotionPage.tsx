@@ -9,12 +9,11 @@ type MotionPageProps = {
 const MotionPage: React.FC<MotionPageProps> = ({ children, className }) => {
   return (
     <motion.div
-      className={className}
+      className={`motion-page-wrapper ${className || ''}`}
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35, ease: 'easeOut' }}
-      style={{ height: '100%' }}
     >
       {children}
     </motion.div>

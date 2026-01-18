@@ -2,6 +2,7 @@
   --background: #FAFAFA;
   --padding-start: 0;
   --padding-end: 0;
+  --padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .saved-header {
@@ -60,7 +61,7 @@
 }
 
 .saved-section {
-  padding: 24px 20px;
+  padding: 24px 20px calc(40px + env(safe-area-inset-bottom, 0px));
   background: white;
   margin-top: 8px;
 }
