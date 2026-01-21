@@ -5,10 +5,14 @@ import {
   IonModal
 } from '@ionic/react';
 import { bookmark, bookmarkOutline, lockClosed, chevronForward, closeCircle, checkmarkCircle } from 'ionicons/icons';
+import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 import MotionPage from '../../components/MotionPage';
+import { StaggeredList, StaggeredItem } from '../../components/StaggeredList';
+import { haptics } from '../../utils/haptics';
+import { springConfig } from '../../utils/animations';
 import './Tips.css';
 
 interface Tip {
@@ -141,16 +145,19 @@ const Tips: React.FC = () => {
     ? tips
     : tips.filter(tip => tip.category === selectedCategory);
 
-  const handleBookmark = (e: React.MouseEvent, tipId: number) => {
+  const handleBookmark = async (e: React.MouseEvent, tipId: number) => {
     e.stopPropagation();
     if (isItemSaved(tipId, 'tip')) {
+      await haptics.light();
       unsaveItem(tipId, 'tip');
     } else {
+      await haptics.success();
       saveItem(tipId, 'tip');
     }
   };
 
-  const handleTipClick = (tip: Tip) => {
+  const handleTipClick = async (tip: Tip) => {
+    await haptics.light();
     if (tip.isPremium && !isPremium) {
       history.push('/profile');
     } else {
@@ -174,29 +181,44 @@ const Tips: React.FC = () => {
           </div>
 
           {/* Category Filters */}
-          <div className="category-filters">
-            {categories.map((category) => (
-              <button
+          <motion.div
+            className="category-filters"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+          >
+            {categories.map((category, index) => (
+              <motion.button
                 key={category}
                 className={`filter-pill ${selectedCategory === category ? 'active' : ''}`}
-                onClick={() => setSelectedCategory(category)}
+                onClick={async () => {
+                  await haptics.selection();
+                  setSelectedCategory(category);
+                }}
+                whileTap={{ scale: 0.92 }}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.05 * index }}
               >
                 {category}
-              </button>
+              </motion.button>
             ))}
-          </div>
+          </motion.div>
 
           {/* Tips List */}
-          <div className="tips-list">
+          <StaggeredList className="tips-list" delay={0.15} staggerDelay={0.08}>
             {filteredTips.map((tip) => {
               const isLocked = tip.isPremium && !isPremium;
               return (
-              <button
-                type="button"
-                key={tip.id}
-                className={`tip-card-modern ${isLocked ? 'locked' : ''}`}
-                onClick={() => handleTipClick(tip)}
-              >
+              <StaggeredItem key={tip.id}>
+                <motion.button
+                  type="button"
+                  className={`tip-card-modern ${isLocked ? 'locked' : ''}`}
+                  onClick={() => handleTipClick(tip)}
+                  whileTap={{ scale: 0.97 }}
+                  whileHover={{ scale: 1.01 }}
+                  transition={springConfig.snappy}
+                >
               <div className="tip-image-container">
                 <img src={tip.image} alt={tip.title} className="tip-image" />
                 {isLocked && (
@@ -238,10 +260,11 @@ const Tips: React.FC = () => {
                   <span className="tip-category-tag">{tip.category}</span>
                 </div>
               </div>
-              </button>
+                </motion.button>
+              </StaggeredItem>
             );
             })}
-          </div>
+          </StaggeredList>
 
         {/* Encouragement */}
         <div className="encouragement-section">
@@ -250,18 +273,39 @@ const Tips: React.FC = () => {
 
         {/* Premium CTA - Only show for non-premium users */}
         {!isPremium && (
-        <div className="premium-cta-section">
-          <button type="button" className="premium-cta-card" onClick={() => history.push('/profile')}>
+        <motion.div
+          className="premium-cta-section"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+        >
+          <motion.button
+            type="button"
+            className="premium-cta-card"
+            onClick={async () => {
+              await haptics.medium();
+              history.push('/profile');
+            }}
+            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.01 }}
+            transition={springConfig.snappy}
+          >
             <div className="premium-cta-content">
-              <span className="premium-cta-badge">PRO</span>
+              <motion.span
+                className="premium-cta-badge"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 2 }}
+              >
+                PRO
+              </motion.span>
               <div className="premium-cta-text">
                 <h3>Unlock All 50+ Tips</h3>
                 <p>One less thing to worry about</p>
               </div>
             </div>
             <IonIcon icon={chevronForward} className="premium-cta-arrow" />
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
         )}
         </MotionPage>
 
@@ -276,9 +320,16 @@ const Tips: React.FC = () => {
           {selectedTip && (
             <div className="tip-detail-sheet">
               <div className="tip-detail-header">
-                <button className="tip-detail-close" onClick={() => setSelectedTip(null)}>
+                <motion.button
+                  className="tip-detail-close"
+                  onClick={async () => {
+                    await haptics.light();
+                    setSelectedTip(null);
+                  }}
+                  whileTap={{ scale: 0.9 }}
+                >
                   <IonIcon icon={closeCircle} />
-                </button>
+                </motion.button>
               </div>
 
               <div className="tip-detail-hero">
@@ -321,19 +372,30 @@ const Tips: React.FC = () => {
                   </div>
                 )}
 
-                <button
+                <motion.button
                   className={`tip-detail-save-btn ${isItemSaved(selectedTip.id, 'tip') ? 'saved' : ''}`}
-                  onClick={() => {
+                  onClick={async () => {
                     if (isItemSaved(selectedTip.id, 'tip')) {
+                      await haptics.light();
                       unsaveItem(selectedTip.id, 'tip');
                     } else {
+                      await haptics.success();
                       saveItem(selectedTip.id, 'tip');
                     }
                   }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={springConfig.snappy}
                 >
-                  <IonIcon icon={isItemSaved(selectedTip.id, 'tip') ? bookmark : bookmarkOutline} />
+                  <motion.span
+                    key={isItemSaved(selectedTip.id, 'tip') ? 'saved' : 'unsaved'}
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={springConfig.bouncy}
+                  >
+                    <IonIcon icon={isItemSaved(selectedTip.id, 'tip') ? bookmark : bookmarkOutline} />
+                  </motion.span>
                   {isItemSaved(selectedTip.id, 'tip') ? 'Saved' : 'Save This Tip'}
-                </button>
+                </motion.button>
               </div>
             </div>
           )}

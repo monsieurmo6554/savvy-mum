@@ -5,8 +5,10 @@ import {
   IonIcon
 } from '@ionic/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { arrowForward, bulb, swapHorizontal, trendingUp } from 'ionicons/icons';
+import { arrowForward, bulb, swapHorizontal, trendingUp, sparkles } from 'ionicons/icons';
 import { useState } from 'react';
+import { haptics } from '../../utils/haptics';
+import { springConfig } from '../../utils/animations';
 import './Onboarding.css';
 
 const Onboarding: React.FC = () => {
@@ -43,7 +45,8 @@ const Onboarding: React.FC = () => {
     }
   ];
 
-  const handleNext = () => {
+  const handleNext = async () => {
+    await haptics.light();
     if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
@@ -51,11 +54,13 @@ const Onboarding: React.FC = () => {
     }
   };
 
-  const handleSkip = () => {
+  const handleSkip = async () => {
+    await haptics.light();
     handleGetStarted();
   };
 
-  const handleGetStarted = () => {
+  const handleGetStarted = async () => {
+    await haptics.success();
     // Store onboarding completion
     localStorage.setItem('onboarding_completed', 'true');
     // Force a page reload to ensure App component re-renders
@@ -85,42 +90,42 @@ const Onboarding: React.FC = () => {
               <motion.div
                 key={`step-${currentStep}`}
                 className="onboarding-step"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -50 }}
+                transition={springConfig.smooth}
               >
                 <motion.div
                   className="onboarding-icon-wrapper"
                   style={{ color: currentStepData.color } as React.CSSProperties}
-                  initial={{ scale: 0.92, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                  initial={{ scale: 0, rotate: -20 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ ...springConfig.bouncy, delay: 0.1 }}
                 >
                   <IonIcon icon={currentStepData.icon} className="onboarding-icon" />
                 </motion.div>
 
                 <motion.h1
                   className="onboarding-title"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: 0.05 }}
+                  transition={{ ...springConfig.smooth, delay: 0.15 }}
                 >
                   {currentStepData.title}
                 </motion.h1>
                 <motion.h2
                   className="onboarding-subtitle"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: 0.1 }}
+                  transition={{ ...springConfig.smooth, delay: 0.2 }}
                 >
                   {currentStepData.subtitle}
                 </motion.h2>
                 <motion.p
                   className="onboarding-description"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: 0.15 }}
+                  transition={{ ...springConfig.smooth, delay: 0.25 }}
                 >
                   {currentStepData.description}
                 </motion.p>
@@ -131,26 +136,46 @@ const Onboarding: React.FC = () => {
           <div className="onboarding-footer">
             <div className="onboarding-indicators">
               {steps.map((_, index) => (
-                <div
+                <motion.div
                   key={index}
                   className={`indicator ${index === currentStep ? 'active' : ''}`}
+                  initial={{ scale: 0.8 }}
+                  animate={{
+                    scale: index === currentStep ? 1.2 : 1,
+                    backgroundColor: index === currentStep ? '#F97316' : '#E5E7EB'
+                  }}
+                  transition={springConfig.snappy}
                 />
               ))}
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
+              transition={{ ...springConfig.smooth, delay: 0.3 }}
             >
-              <IonButton
-                expand="block"
-                onClick={handleNext}
-                className="onboarding-button"
+              <motion.div
+                whileTap={{ scale: 0.96 }}
+                transition={springConfig.snappy}
               >
-                {currentStep === steps.length - 1 ? 'Get Started' : 'Next'}
-                <IonIcon icon={arrowForward} slot="end" />
-              </IonButton>
+                <IonButton
+                  expand="block"
+                  onClick={handleNext}
+                  className="onboarding-button"
+                >
+                  {currentStep === steps.length - 1 ? (
+                    <>
+                      Get Started
+                      <IonIcon icon={sparkles} slot="end" />
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <IonIcon icon={arrowForward} slot="end" />
+                    </>
+                  )}
+                </IonButton>
+              </motion.div>
             </motion.div>
           </div>
         </div>

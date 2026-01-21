@@ -155,3 +155,136 @@ ion-card[button]:active {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+/* ============================================
+   NATIVE iOS FEEL ENHANCEMENTS
+   ============================================ */
+
+/* Smooth momentum scrolling */
+ion-content {
+  --overflow: scroll;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Prevent text selection on interactive elements */
+.feature-nav-item,
+.tip-card-modern,
+.recipe-card-modern,
+.swap-card-modern,
+.pricing-option,
+.premium-cta-card {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* GPU acceleration for smoother animations */
+.pressable-card,
+.feature-nav-item,
+.tip-card-modern,
+.recipe-card-modern,
+.swap-card-modern {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Improved card shadows for depth */
+.savings-card,
+.tip-card,
+.breakdown-card,
+.reflection-card {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07),
+              0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+
+/* iOS-style spring animation for modals */
+ion-modal {
+  --ion-backdrop-opacity: 0.4;
+  --border-radius: 24px;
+}
+
+/* Better modal handle appearance */
+ion-modal::part(handle) {
+  background: rgba(0, 0, 0, 0.15);
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  margin-top: 8px;
+}
+
+/* Premium button styling */
+.upgrade-button,
+.explore-button,
+.onboarding-button {
+  --border-radius: 14px !important;
+  --box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.35);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Active state for Ionic buttons */
+.upgrade-button:active,
+.explore-button:active,
+.onboarding-button:active {
+  --box-shadow: 0 2px 8px -2px rgba(249, 115, 22, 0.3);
+  transform: scale(0.98);
+}
+
+/* Smooth transitions for all interactive elements */
+.filter-pill,
+.category-filters button,
+.bookmark-btn,
+.tip-detail-save-btn,
+.reflection-btn {
+  transition: all 0.15s ease;
+}
+
+/* Better loading states */
+ion-spinner {
+  --color: #F97316;
+}
+
+/* Premium skeleton loading */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
+}
+
+/* Confetti/celebration animation keyframes */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(249, 115, 22, 0);
+  }
+}
+
+/* Pulse animation for important CTAs */
+.upgrade-button {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Better input field styling */
+ion-input,
+ion-searchbar {
+  --border-radius: 12px;
+  --box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
